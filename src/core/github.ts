@@ -1,3 +1,5 @@
+import { neutralizeMentions } from './mentions.js';
+
 export interface IssueRef {
   apiUrl: string;
   owner: string;
@@ -171,7 +173,7 @@ export class GitHubClient {
   // Label events fire once per label, so re-runs edit the previous roadmap instead of stacking new ones.
   // Anyone can paste the marker, so only a bot-authored roadmap is ever edited.
   async upsertComment(ref: IssueRef, markdown: string): Promise<string> {
-    const body = `${COMMENT_MARKER}\n${markdown}`;
+    const body = `${COMMENT_MARKER}\n${neutralizeMentions(markdown)}`;
     const existing = (await this.#comments(ref)).find(
       (comment) => comment.user?.type === 'Bot' && comment.body?.startsWith(COMMENT_MARKER),
     );
