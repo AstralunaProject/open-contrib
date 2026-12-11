@@ -35,6 +35,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "tsc && node --test \".test-build/test/**/*.test.js\"",
     "clean": "node -e \"for (const d of ['dist', '.test-build']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",

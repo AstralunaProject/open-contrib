@@ -11,17 +11,24 @@ Built for maintainers who want more first-time contributors to actually finish t
 ```sh
 # Local model, no keys required
 ollama pull qwen2.5-coder:7b
-npx open-contrib analyze --issue https://github.com/owner/repo/issues/42
+npx github:AstralunaProject/open-contrib analyze --issue https://github.com/owner/repo/issues/42
 
 # Hosted model
 export ANTHROPIC_API_KEY=sk-ant-...
-npx open-contrib analyze --issue ./issue.md
+npx github:AstralunaProject/open-contrib analyze --issue ./issue.md
 
 # See exactly what would be sent, with no network access
-npx open-contrib analyze --issue ./issue.md --dry-run
+npx github:AstralunaProject/open-contrib analyze --issue ./issue.md --dry-run
 ```
 
 Run it from the root of the repository the issue belongs to, or point `--root` at it.
+
+open-contrib is not on the npm registry yet, so `npx` installs it straight from GitHub and builds it on the first run. To keep the `open-contrib` command around:
+
+```sh
+npm install -g github:AstralunaProject/open-contrib
+open-contrib analyze --issue ./issue.md
+```
 
 ## CLI
 
