@@ -1,5 +1,8 @@
 # open-contrib
 
+[![CI](https://github.com/AstralunaProject/open-contrib/actions/workflows/ci.yml/badge.svg)](https://github.com/AstralunaProject/open-contrib/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Turns a GitHub issue into a concrete onboarding roadmap for whoever is about to work on it: which files matter, how the relevant code flows, how to run and test it, and where the change most likely lands.
 
 It reads the issue, walks the local checkout, and asks a language model to connect the two. It runs as a CLI on your machine or as a GitHub Action that comments the roadmap on issues labeled `good first issue` or `help wanted`.
@@ -88,6 +91,8 @@ The prompt carries the repository tree, the root README and manifests, and the f
 
 With a local Ollama endpoint, no source code leaves your machine.
 
+Issue text is written by whoever opens or comments on the issue, so the prompt quotes it as data inside a fence it cannot close, and the model is told not to follow instructions found there. Before the roadmap is posted, any `@name` outside code is wrapped in backticks, so a comment from the action never notifies people or teams.
+
 ## GitHub Action
 
 ```yaml
@@ -115,7 +120,9 @@ jobs:
   roadmap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: AstralunaProject/open-contrib@<commit-sha>
         with:
           issue-number: ${{ inputs.issue }}
